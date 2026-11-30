@@ -1,4 +1,4 @@
-# packaging-kotlin
+# kmpy-packaging
 
 First Python-to-Kotlin port seeded from KotlinMania's KMP template at
 `95834cc`. Upstream is [PyPA packaging 23.2][upstream]. The unmodified
