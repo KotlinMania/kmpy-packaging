@@ -11,7 +11,7 @@ while (($#)); do
         --check) check=true; shift ;;
         --module)
             case ${2:-} in
-                packaging/__init__.py|packaging/_structures.py) module=$2; shift 2 ;;
+                packaging/__init__.py|packaging/_elffile.py|packaging/_structures.py) module=$2; shift 2 ;;
                 *) echo 'Unknown packaging module' >&2; exit 2 ;;
             esac ;;
         *) echo 'Usage: regenerate-python.sh [--check] [--module <current Python module>]' >&2; exit 2 ;;
@@ -20,7 +20,7 @@ done
 mkdir -p "$root/build"
 scratch=$(mktemp -d "$root/build/regenerate-python.XXXXXXXX")
 trap 'rm -rf -- "$scratch"' EXIT
-"$cli" plan-modules io.github.kotlinmania packaging/__init__.py packaging/_structures.py > "$scratch/layout"
+"$cli" plan-modules io.github.kotlinmania packaging/__init__.py packaging/_structures.py packaging/_elffile.py > "$scratch/layout"
 outputs=()
 while IFS=$'\t' read -r input package output kind; do
     if [[ -n $module && $module != "$input" ]]; then continue; fi
@@ -36,7 +36,11 @@ while IFS=$'\t' read -r input package output kind; do
     mkdir -p "$scratch/${output%/*}"
     {
         printf '%s\npackage %s\n\n' "$provenance" "$package"
-        "$cli" translate "$source_root/$input"
+        if [[ $input == packaging/_elffile.py ]]; then
+            "$cli" translate-declarations "$source_root/$input" ELFInvalid EIClass EIData EMachine
+        else
+            "$cli" translate "$source_root/$input"
+        fi
     } > "$scratch/$output"
     outputs+=("$output")
 done < "$scratch/layout"

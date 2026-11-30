@@ -7,8 +7,12 @@ archive SHA-256 is `16356d6984018e2039ac16b757a33c557124461af3b8368b9849a450d44b
 
 The generated modules are `__init__.py` → `kmInit.kt` and `_structures.py` →
 `kmStructures.kt`. The latter is used by packaging’s
-version comparator. The rest of packaging, including `version.py`, is not
-translated yet. The emitted Kotlin is standalone: no Python runtime or
+version comparator. `kmElffile.kt` additionally contains the explicit declaration-only port of
+`ELFInvalid`, `EIClass`, `EIData`, and `EMachine` from `_elffile.py`.
+It does not contain the `ELFFile` parser. Kotlin consumers use `.value`
+for the upstream numeric enum values; these declarations do not implement
+Python `IntEnum` coercion. The rest of packaging, including `version.py`,
+is not translated yet. The emitted Kotlin is standalone: no Python runtime or
 ANTLR dependency is needed to consume it. The original structure tests
 are pinned as evidence and their behavioral checks live in `commonTest`.
 
