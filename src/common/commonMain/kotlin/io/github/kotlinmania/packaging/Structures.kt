@@ -6,60 +6,58 @@ package io.github.kotlinmania.packaging
 // py:2 # 2.0, and the BSD License. See the LICENSE file in the root of this repository
 // py:3 # for complete details.
 
-class `InfinityType` {
-    override fun toString(): String {
-        return "Infinity"
-    }
-    override fun hashCode(): Int {
-        return this.toString().hashCode()
-    }
-    fun `__lt__`(`other`: Any?): Boolean {
-        return false
-    }
-    fun `__le__`(`other`: Any?): Boolean {
-        return false
-    }
-    override fun equals(`other`: Any?): Boolean {
-        return `other` is `InfinityType`
-    }
-    fun `__gt__`(`other`: Any?): Boolean {
-        return true
-    }
-    fun `__ge__`(`other`: Any?): Boolean {
-        return true
-    }
-    operator fun unaryMinus(): `NegativeInfinityType` {
-        return `NegativeInfinity`
-    }
+class InfinityType {
+    // py name: __repr__
+    override fun toString(): String = "Infinity"
+
+    // py name: __hash__
+    override fun hashCode(): Int = this.toString().hashCode()
+
+    // py name: __lt__
+    fun lt(other: Any?): Boolean = false
+
+    // py name: __le__
+    fun le(other: Any?): Boolean = false
+
+    // py name: __eq__
+    override fun equals(other: Any?): Boolean = other is InfinityType
+
+    // py name: __gt__
+    fun gt(other: Any?): Boolean = true
+
+    // py name: __ge__
+    fun ge(other: Any?): Boolean = true
+
+    // py name: __neg__
+    operator fun unaryMinus(): NegativeInfinityType = NegativeInfinity
 }
 
-val `Infinity`: `InfinityType` = `InfinityType`()
+val Infinity: InfinityType = InfinityType()
 
-class `NegativeInfinityType` {
-    override fun toString(): String {
-        return "-Infinity"
-    }
-    override fun hashCode(): Int {
-        return this.toString().hashCode()
-    }
-    fun `__lt__`(`other`: Any?): Boolean {
-        return true
-    }
-    fun `__le__`(`other`: Any?): Boolean {
-        return true
-    }
-    override fun equals(`other`: Any?): Boolean {
-        return `other` is `NegativeInfinityType`
-    }
-    fun `__gt__`(`other`: Any?): Boolean {
-        return false
-    }
-    fun `__ge__`(`other`: Any?): Boolean {
-        return false
-    }
-    operator fun unaryMinus(): `InfinityType` {
-        return `Infinity`
-    }
+class NegativeInfinityType {
+    // py name: __repr__
+    override fun toString(): String = "-Infinity"
+
+    // py name: __hash__
+    override fun hashCode(): Int = this.toString().hashCode()
+
+    // py name: __lt__
+    fun lt(other: Any?): Boolean = true
+
+    // py name: __le__
+    fun le(other: Any?): Boolean = true
+
+    // py name: __eq__
+    override fun equals(other: Any?): Boolean = other is NegativeInfinityType
+
+    // py name: __gt__
+    fun gt(other: Any?): Boolean = false
+
+    // py name: __ge__
+    fun ge(other: Any?): Boolean = false
+
+    // py name: __neg__
+    operator fun unaryMinus(): InfinityType = Infinity
 }
 
-val `NegativeInfinity`: `NegativeInfinityType` = `NegativeInfinityType`()
+val NegativeInfinity: NegativeInfinityType = NegativeInfinityType()

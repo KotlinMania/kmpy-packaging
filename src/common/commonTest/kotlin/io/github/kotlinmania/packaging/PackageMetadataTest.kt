@@ -17,7 +17,7 @@ class PackageMetadataTest {
                 "BSD-2-Clause or Apache-2.0",
                 "2014 Donald Stufft and individual contributors",
             ),
-            listOf(__title__, __summary__, __uri__, __version__, __author__, __email__, __license__, __copyright__),
+            listOf(title, summary, uri, version, author, email, license, copyright),
         )
     }
 }

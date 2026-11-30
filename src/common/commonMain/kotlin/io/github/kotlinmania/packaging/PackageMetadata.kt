@@ -6,18 +6,26 @@ package io.github.kotlinmania.packaging
 // py:2 # 2.0, and the BSD License. See the LICENSE file in the root of this repository
 // py:3 # for complete details.
 
-val `__title__`: String = "packaging"
+// py name: __title__
+val title: String = "packaging"
 
-val `__summary__`: String = "Core utilities for Python packages"
+// py name: __summary__
+val summary: String = "Core utilities for Python packages"
 
-val `__uri__`: String = "https://github.com/pypa/packaging"
+// py name: __uri__
+val uri: String = "https://github.com/pypa/packaging"
 
-val `__version__`: String = "23.2"
+// py name: __version__
+val version: String = "23.2"
 
-val `__author__`: String = "Donald Stufft and individual contributors"
+// py name: __author__
+val author: String = "Donald Stufft and individual contributors"
 
-val `__email__`: String = "donald@stufft.io"
+// py name: __email__
+val email: String = "donald@stufft.io"
 
-val `__license__`: String = "BSD-2-Clause or Apache-2.0"
+// py name: __license__
+val license: String = "BSD-2-Clause or Apache-2.0"
 
-val `__copyright__`: String = ("2014 " + `__author__` + "")
+// py name: __copyright__
+val copyright: String = ("2014 " + author + "")

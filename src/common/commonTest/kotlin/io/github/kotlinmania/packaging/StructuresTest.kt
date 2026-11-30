@@ -16,24 +16,24 @@ class StructuresTest {
 
     @Test
     fun infinityComparison() {
-        // These are Python's reflected comparisons: left < Infinity calls Infinity.__gt__(left).
+        // These are Python's reflected comparisons: left < Infinity calls Infinity.gt(left).
         for (left in listOf(1, "a", "b" to 4)) {
-            assertTrue(Infinity.__gt__(left))
-            assertTrue(Infinity.__ge__(left))
+            assertTrue(Infinity.gt(left))
+            assertTrue(Infinity.ge(left))
             assertNotEquals<Any>(left, Infinity)
-            assertFalse(Infinity.__lt__(left))
-            assertFalse(Infinity.__le__(left))
+            assertFalse(Infinity.lt(left))
+            assertFalse(Infinity.le(left))
         }
     }
 
     @Test
     fun negativeInfinityComparison() {
         for (left in listOf(1, "a", "b" to 4)) {
-            assertFalse(NegativeInfinity.__gt__(left))
-            assertFalse(NegativeInfinity.__ge__(left))
+            assertFalse(NegativeInfinity.gt(left))
+            assertFalse(NegativeInfinity.ge(left))
             assertNotEquals<Any>(left, NegativeInfinity)
-            assertTrue(NegativeInfinity.__lt__(left))
-            assertTrue(NegativeInfinity.__le__(left))
+            assertTrue(NegativeInfinity.lt(left))
+            assertTrue(NegativeInfinity.le(left))
         }
     }
 
