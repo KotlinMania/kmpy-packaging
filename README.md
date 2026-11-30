@@ -9,7 +9,9 @@ The generated modules are `__init__.py` → `kmInit.kt` and `_structures.py` →
 `kmStructures.kt`. The latter is used by packaging’s
 version comparator. `kmElffile.kt` additionally contains the explicit declaration-only port of
 `ELFInvalid`, `EIClass`, `EIData`, and `EMachine` from `_elffile.py`.
-It does not contain the `ELFFile` parser. Kotlin consumers use `.value`
+Its binary `_read` method is generated separately as a typed helper, using the
+shared `PyStruct` bridge. The `ELFFile` constructor and interpreter property
+are not translated yet. Kotlin consumers use `.value`
 for the upstream numeric enum values; these declarations do not implement
 Python `IntEnum` coercion. The rest of packaging, including `version.py`,
 is not translated yet. The emitted Kotlin is standalone: no Python runtime or
@@ -24,7 +26,10 @@ are pinned as evidence and their behavioral checks live in `commonTest`.
 Regeneration uses the sibling `python-kotlin-antlr` CLI, or a binary set by
 `PYTHON_KOTLIN_ANTLR`. Its `plan-modules` command derives both the filename and
 Kotlin package from the path relative to the upstream `src/` directory. Only
-package/provenance headers are added to the translated code.
+package/provenance headers are added to the translated code. For the
+binary method, `scripts/check-elf-binary-parity.sh` uses the upstream Python
+implementation as a test oracle. It needs Python 3, a macOS ARM64 Kotlin/Native
+compiler (`KONANC`), and the sibling bridge's built native KLIB.
 Kotlin uses native `hashCode()`; no numeric equivalence with process-seeded
 Python hashes is claimed. Python reflected ordering is represented by the
 named sentinel methods rather than a Kotlin `Comparable` approximation.

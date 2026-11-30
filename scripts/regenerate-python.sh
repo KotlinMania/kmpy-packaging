@@ -37,7 +37,8 @@ while IFS=$'\t' read -r input package output kind; do
     {
         printf '%s\npackage %s\n\n' "$provenance" "$package"
         if [[ $input == packaging/_elffile.py ]]; then
-            "$cli" translate-declarations "$source_root/$input" ELFInvalid EIClass EIData EMachine
+            "$cli" translate-declarations "$source_root/$input" ELFInvalid EIClass EIData EMachine \
+                --binary-method ELFFile _read
         else
             "$cli" translate "$source_root/$input"
         fi

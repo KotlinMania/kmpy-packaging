@@ -11,6 +11,9 @@ package io.github.kotlinmania.packaging
 // Based on: https://gist.github.com/lyssdod/f51579ae8d93c8657a5564aefc2ffbca
 // ELF header: https://refspecs.linuxfoundation.org/elf/gabi4+/ch4.eheader.html
 
+import io.github.kotlinmania.kmpy.lang.PyBinaryReader
+import io.github.kotlinmania.kmpy.lang.PyStruct
+
 class ELFInvalid(
     message: String? = null,
     cause: Throwable? = null,
@@ -39,3 +42,10 @@ enum class EMachine(
     X8664(62),
     AArc64(183),
 }
+
+// Projected binary method: ELFFile._read
+internal fun elfFileRead(
+    f: PyBinaryReader,
+    fmt: String,
+): List<ULong> =
+    PyStruct.unpack(fmt, f.read(PyStruct.calcsize(fmt)))
