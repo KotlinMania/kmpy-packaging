@@ -6,7 +6,13 @@ package io.github.kotlinmania.packaging
 // py:2 # 2.0, and the BSD License. See the LICENSE file in the root of this repository
 // py:3 # for complete details.
 
-class InfinityType {
+import io.github.kotlinmania.kmpy.lang.PyCompareOp
+import io.github.kotlinmania.kmpy.lang.PyComparison
+import io.github.kotlinmania.kmpy.lang.PyObject
+import io.github.kotlinmania.kmpy.lang.PyRichComparison
+import io.github.kotlinmania.kmpy.lang.PyType
+
+class InfinityType : PyRichComparison {
     // py name: __repr__
     override fun toString(): String = "Infinity"
 
@@ -30,11 +36,28 @@ class InfinityType {
 
     // py name: __neg__
     operator fun unaryMinus(): NegativeInfinityType = NegativeInfinity
+
+    override val pyType: PyType
+        get() = pyRuntimeType
+
+    override fun pyCompare(op: PyCompareOp, other: PyObject): PyComparison =
+        when (op) {
+            PyCompareOp.LT -> PyComparison.Value(lt(other))
+            PyCompareOp.LE -> PyComparison.Value(le(other))
+            PyCompareOp.EQ -> PyComparison.Value(equals(other))
+            PyCompareOp.NE -> PyComparison.Value(!equals(other))
+            PyCompareOp.GT -> PyComparison.Value(gt(other))
+            PyCompareOp.GE -> PyComparison.Value(ge(other))
+        }
+
+    private companion object {
+        val pyRuntimeType: PyType = PyType("InfinityType")
+    }
 }
 
 val Infinity: InfinityType = InfinityType()
 
-class NegativeInfinityType {
+class NegativeInfinityType : PyRichComparison {
     // py name: __repr__
     override fun toString(): String = "-Infinity"
 
@@ -58,6 +81,23 @@ class NegativeInfinityType {
 
     // py name: __neg__
     operator fun unaryMinus(): InfinityType = Infinity
+
+    override val pyType: PyType
+        get() = pyRuntimeType
+
+    override fun pyCompare(op: PyCompareOp, other: PyObject): PyComparison =
+        when (op) {
+            PyCompareOp.LT -> PyComparison.Value(lt(other))
+            PyCompareOp.LE -> PyComparison.Value(le(other))
+            PyCompareOp.EQ -> PyComparison.Value(equals(other))
+            PyCompareOp.NE -> PyComparison.Value(!equals(other))
+            PyCompareOp.GT -> PyComparison.Value(gt(other))
+            PyCompareOp.GE -> PyComparison.Value(ge(other))
+        }
+
+    private companion object {
+        val pyRuntimeType: PyType = PyType("NegativeInfinityType")
+    }
 }
 
 val NegativeInfinity: NegativeInfinityType = NegativeInfinityType()

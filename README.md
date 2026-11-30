@@ -24,3 +24,9 @@ Python hashes is claimed. Python reflected ordering is represented by the
 named sentinel methods rather than a Kotlin `Comparable` approximation.
 
 [upstream]: https://github.com/pypa/packaging/tree/23.2
+
+The generated sentinel classes implement `PyRichComparison` from
+`kmpy-lang-bridge`; the build uses the sibling checkout as a local Gradle
+composite. The common tests invoke the shared dispatcher against the generated
+classes. This does not add general Python comparison-expression lowering or
+translate `version.py` yet.

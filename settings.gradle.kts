@@ -111,3 +111,13 @@ gradle.beforeProject {
 }
 
 rootProject.name = providers.gradleProperty("project.name").get()
+
+// Until the bridge is released, use the sibling source build without remote publication.
+val localPythonBridge = settingsDir.resolve("../kmpy-lang-bridge")
+if (localPythonBridge.resolve("settings.gradle.kts").isFile) {
+    includeBuild(localPythonBridge) {
+        dependencySubstitution {
+            substitute(module("io.github.kotlinmania:kmpy-lang-bridge")).using(project(":"))
+        }
+    }
+}
