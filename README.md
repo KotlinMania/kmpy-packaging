@@ -1,0 +1,25 @@
+# packaging-kotlin
+
+First Python-to-Kotlin port seeded from KotlinMania's KMP template at
+`95834cc`. Upstream is [PyPA packaging 23.2][upstream]. The unmodified
+Python sources and licenses are under `tmp/packaging-23.2/`. The release
+archive SHA-256 is `16356d6984018e2039ac16b757a33c557124461af3b8368b9849a450d44b7c99`.
+
+The first generated module is `_structures.py`. It is used by packaging's
+version comparator. The rest of packaging, including `version.py`, is not
+translated yet. The emitted Kotlin is standalone: no Python runtime or
+ANTLR dependency is needed to consume it. The original structure tests
+are pinned as evidence and their behavioral checks live in `commonTest`.
+
+```sh
+./scripts/regenerate-structures.sh --check
+./gradlew --offline -Pproject.target.android=false jvmTest macosArm64Test
+```
+
+Regeneration uses the sibling `python-kotlin-antlr` CLI, or a binary set by
+`PYTHON_KOTLIN_ANTLR`. Only package/provenance headers are added to its output.
+Kotlin uses native `hashCode()`; no numeric equivalence with process-seeded
+Python hashes is claimed. Python reflected ordering is represented by the
+named sentinel methods rather than a Kotlin `Comparable` approximation.
+
+[upstream]: https://github.com/pypa/packaging/tree/23.2
