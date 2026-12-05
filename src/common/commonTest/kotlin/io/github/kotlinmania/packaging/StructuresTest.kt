@@ -9,10 +9,17 @@ import kotlin.test.assertTrue
 
 /** Behavioral port of packaging 23.2 tests/test_structures.py. */
 class StructuresTest {
-    @Test fun infinityRepresentation() = assertEquals("Infinity", Infinity.toString())
-    @Test fun negativeInfinityRepresentation() = assertEquals("-Infinity", NegativeInfinity.toString())
-    @Test fun infinityHash() = assertEquals(Infinity.hashCode(), Infinity.hashCode())
-    @Test fun negativeInfinityHash() = assertEquals(NegativeInfinity.hashCode(), NegativeInfinity.hashCode())
+    @Test
+    fun infinityRepresentation() = assertEquals("Infinity", Infinity.toString())
+
+    @Test
+    fun negativeInfinityRepresentation() = assertEquals("-Infinity", NegativeInfinity.toString())
+
+    @Test
+    fun infinityHash() = assertEquals(Infinity.hashCode(), Infinity.hashCode())
+
+    @Test
+    fun negativeInfinityHash() = assertEquals(NegativeInfinity.hashCode(), NegativeInfinity.hashCode())
 
     @Test
     fun infinityComparison() {
@@ -37,8 +44,19 @@ class StructuresTest {
         }
     }
 
-    @Test fun infinityEqual() = assertEquals(Infinity, Infinity)
-    @Test fun negativeInfinityEqual() = assertEquals(NegativeInfinity, NegativeInfinity)
-    @Test fun negateInfinity() { assertIs<NegativeInfinityType>(-Infinity as Any) }
-    @Test fun negateNegativeInfinity() { assertIs<InfinityType>(-NegativeInfinity as Any) }
+    @Test
+    fun infinityEqual() = assertEquals(Infinity, Infinity)
+
+    @Test
+    fun negativeInfinityEqual() = assertEquals(NegativeInfinity, NegativeInfinity)
+
+    @Test
+    fun negateInfinity() {
+        assertIs<NegativeInfinityType>(-Infinity as Any)
+    }
+
+    @Test
+    fun negateNegativeInfinity() {
+        assertIs<InfinityType>(-NegativeInfinity as Any)
+    }
 }
