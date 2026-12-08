@@ -44,4 +44,4 @@ enum class EMachine(
 }
 
 // Projected binary method: ELFFile._read
-internal fun elfFileRead(f: PyBinaryReader, fmt: String): List<ULong> = PyStruct.unpack(fmt, f.read(PyStruct.calcsize(fmt)))
+internal fun elfFileKmRead(f: PyBinaryReader, fmt: String): List<ULong> = PyStruct.unpack(fmt, f.read(PyStruct.calcsize(fmt)))
